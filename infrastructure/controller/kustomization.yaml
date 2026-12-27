@@ -4,3 +4,4 @@ resources:
   - metrics-server
   - cert-manager
   - kubelet-csr-approver
+  - metallb
