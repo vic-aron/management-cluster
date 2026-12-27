@@ -5,7 +5,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-    - 10.10.20.20/24
+    - 10.10.10.0/24
 ---
 apiVersion: metallb.io/v1beta2
 kind: BGPPeer
@@ -16,3 +16,12 @@ spec:
   myASN: 64520
   peerASN: 64512
   peerAddress: 10.10.20.254
+---
+apiVersion: metallb.io/v1beta1
+kind: BGPAdvertisement
+metadata:
+  name: default
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - bgp-pool
