@@ -1,0 +1,157 @@
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: cp-1
+auto: "off"
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: mgmt0
+selector:
+  match: mac(link.permanent_addr) == "88:ae:dd:1a:83:1b"
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: sfp0
+selector:
+  match: mac(link.permanent_addr) == "f8:f2:1e:51:14:d0"
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: sfp1
+selector:
+  match: mac(link.permanent_addr) == "f8:f2:1e:51:14:d1"
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: mgmt0
+addresses:
+  - address: 10.9.9.12/24
+routes:
+  - gateway: 10.9.9.254
+---
+apiVersion: v1alpha1
+kind: EthernetConfig
+name: mgmt0
+wakeOnLan:
+  - magic
+---
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+name: 10.9.9.10
+link: mgmt0
+---
+apiVersion: v1alpha1
+kind: BondConfig
+name: bond.int
+addresses:
+  - address: 10.10.20.12/24
+links:
+  - sfp0
+  - sfp1
+bondMode: 802.3ad
+xmitHashPolicy: layer3+4
+lacpRate: fast
+miimon: 100
+updelay: 100
+downdelay: 100
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 10.9.9.254
+    protocol: Do53
+searchDomains:
+  domains:
+    - home.arpa
+hostDNS:
+  enabled: true
+  forwardKubeDNSToHost: true
+---
+apiVersion: v1alpha1
+kind: TimeSyncConfig
+ntp:
+  servers:
+    - 0.de.pool.ntp.org
+    - 1.de.pool.ntp.org
+    - 2.de.pool.ntp.org
+  useNTS: false
+---
+apiVersion: v1alpha1
+kind: WatchdogTimerConfig
+device: /dev/watchdog0
+timeout: 2m0s
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: 'disk.transport == "sata" && disk.model == "TS64GSSD370"'
+  wipe: true
+---
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: STATE
+encryption:
+  provider: luks2
+  keys:
+    - tpm:
+        options:
+          pcrs:
+            - 7
+      slot: 0
+    - nodeID: {}
+      slot: 1
+---
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL
+mount:
+  secure: true
+encryption:
+  provider: luks2
+  keys:
+    - tpm:
+        options:
+          pcrs:
+            - 7
+      slot: 0
+      lockToState: true
+    - nodeID: {}
+      slot: 1
+      lockToState: true
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: cdi-scratch
+volumeType: directory
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: openvswitch
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+  validSubnets:
+    - 10.9.9.0/24
+labels:
+  kube-ovn/role: master
+  node-role.kubernetes.io/control-plane: ""
+---
+apiVersion: v1alpha1
+kind: KubeletConfig
+extraArgs:
+  rotate-server-certificates: true
+---
+apiVersion: v1alpha1
+kind: EtcdMemberConfig
+advertisedSubnets:
+  - 10.10.20.0/24

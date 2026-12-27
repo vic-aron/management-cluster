@@ -1,0 +1,19 @@
+# vim artifacts
+Session.vim
+*.sw?
+*~
+
+# temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# talos state
+**/rendered/
+**/secrets/
+
+# kubernetes state
+secret.*
+!secret.enc.*
