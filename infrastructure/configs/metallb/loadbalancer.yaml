@@ -1,0 +1,18 @@
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: bgp-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - 10.10.20.20/24
+---
+apiVersion: metallb.io/v1beta2
+kind: BGPPeer
+metadata:
+  name: crs317
+  namespace: metallb-system
+spec:
+  myASN: 64520
+  peerASN: 64512
+  peerAddress: 10.10.20.254
