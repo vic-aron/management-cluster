@@ -4,9 +4,9 @@ set -euo pipefail
 TALOS_VERSION="v1.15.0"
 KUBERNETES_VERSION="v1.38.0"
 CLUSTER_NAME="management-cluster"
-CLUSTER_ENDPOINT="https://10.9.9.10:6443"
+CLUSTER_ENDPOINT="https://10.10.10.10:6443"
 ADDITIONAL_SANS="kube.home.arpa"
-NODE_IP="10.9.9.11"
+NODE_IP="10.10.10.1"
 
 SCHEMATIC_ID=$(
   curl -fsSL \

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: external-dns-values
+  namespace: external-dns
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
+data:
+  values.yaml: |
+    serviceMonitor:
+      enabled: false
+    policy: sync
+    sources:
+      - gateway-httproute
+    domainFilters:
+      - shinoval.work
+    provider:
+      name: cloudflare
+    env:
+      - name: CF_API_TOKEN
+        valueFrom:
+          secretKeyRef:
+            name: cloudflare-api-key
+            key: apiKey
+    gatewayNamespace: envoy-gateway-system

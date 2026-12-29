@@ -5,3 +5,11 @@ resources:
   - cert-manager
   - kubelet-csr-approver
   - metallb
+  - vpa
+  - reloader
+  - cloudflare-ddns
+  - external-dns
+  - csi-driver-smb
+  - csi-driver-nfs
+  - amd-gpu-operator
+  - envoy-gateway
