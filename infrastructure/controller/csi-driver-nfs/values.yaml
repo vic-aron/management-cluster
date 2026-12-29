@@ -8,6 +8,6 @@ metadata:
 data:
   values.yaml: |
     controller:
-      replicas: 2
+      replicas: 1
       runOnMaster: false
       runOnControlPlane: true
