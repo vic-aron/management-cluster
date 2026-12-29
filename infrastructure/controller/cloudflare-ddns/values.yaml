@@ -9,7 +9,7 @@ data:
   values.yaml: |
     cloudflare:
       existingSecret: cloudflare-ddns
-    domains: shinoval.work
+    domains: lasarn.dev
     ip4Provider: cloudflare.trace
     ip6Provider: cloudflare.trace
     proxied: "false"

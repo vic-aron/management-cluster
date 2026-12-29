@@ -11,7 +11,7 @@ metadata:
   name: public-gateway
   namespace: envoy-gateway-system
   annotations:
-    external-dns.kubernetes.io/target: "shinoval.work"
+    external-dns.kubernetes.io/target: "lasarn.dev"
 spec:
   gatewayClassName: envoy-gateway
   infrastructure:
@@ -21,21 +21,21 @@ spec:
       name: public-gateway-proxy-np
   listeners:
     - name: https
-      hostname: "*.shinoval.work"
+      hostname: "*.lasarn.dev"
       port: 443
       protocol: HTTPS
       tls:
         mode: Terminate
         certificateRefs:
           - kind: Secret
-            name: shinoval-wildcard-tls
+            name: lasarn-wildcard-tls
             namespace: envoy-gateway-system
       allowedRoutes:
         namespaces:
           from: Selector
           selector:
             matchLabels:
-              platform.shinoval.work/public-gateway-access: "true"
+              platform.lasarn.dev/public-gateway-access: "true"
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
@@ -84,8 +84,8 @@ spec:
     name: letsencrypt-production
     kind: ClusterIssuer
   dnsNames:
-    - "*.shinoval.work"
-    - "shinoval.work"
+    - "*.lasarn.dev"
+    - "lasarn.dev"
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
@@ -115,7 +115,7 @@ spec:
           from: Selector
           selector:
             matchLabels:
-              platform.shinoval.work/private-gateway-access: "true"
+              platform.lasarn.dev/private-gateway-access: "true"
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
