@@ -76,10 +76,10 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: shinoval-wildcard
+  name: lasarn-wildcard
   namespace: envoy-gateway-system
 spec:
-  secretName: shinoval-wildcard-tls
+  secretName: lasarn-wildcard-tls
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer

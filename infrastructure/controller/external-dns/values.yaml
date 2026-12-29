@@ -13,7 +13,7 @@ data:
     sources:
       - gateway-httproute
     domainFilters:
-      - shinoval.work
+      - lasarn.dev
     provider:
       name: cloudflare
     env:
