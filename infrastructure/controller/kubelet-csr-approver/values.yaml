@@ -7,7 +7,7 @@ metadata:
     reconcile.fluxcd.io/watch: Enabled
 data:
   values.yaml: |
-    providerRegex: "^(cp-0|cp-1|cp-2)$"
+    providerRegex: "^(cp-01|cp-02|cp-03)$"
     maxExpirationSeconds: ""
     bypassDnsResolution: true
     allowedDnsNames: 1

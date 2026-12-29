@@ -5,7 +5,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-    - 10.10.10.0/24
+    - 10.10.10.50-10.10.10.99
 ---
 apiVersion: metallb.io/v1beta2
 kind: BGPPeer
@@ -15,7 +15,7 @@ metadata:
 spec:
   myASN: 64520
   peerASN: 64512
-  peerAddress: 10.10.20.254
+  peerAddress: 10.10.30.254
 ---
 apiVersion: metallb.io/v1beta1
 kind: BGPAdvertisement

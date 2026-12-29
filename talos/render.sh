@@ -52,7 +52,7 @@ talosctl gen config --force \
 chmod 600 "$SECRETS_DIR"/*.yaml
 chmod 600 "$SECRETS_DIR/talosconfig"
 
-for node in cp-0 cp-1 cp-2; do
+for node in cp-01 cp-02 cp-03; do
   talosctl machineconfig patch \
     "$SECRETS_DIR/controlplane.yaml" \
     --patch @"$NODE_PATCH_DIR/${node}.yaml" \
