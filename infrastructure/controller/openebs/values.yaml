@@ -22,7 +22,7 @@ data:
           enabled: true
     localpv-provisioner:
       localpv:
-        basePath=/var/mnt/openebs/localpv-provisioner/
+        basePath: /var/mnt/openebs/localpv-provisioner/
     mayastor:
       etcd:
         localpvScConfig:
