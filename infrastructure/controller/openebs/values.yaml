@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openebs-values
+  namespace: openebs
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
+data:
+  values.yaml: |
+    engines:
+      local:
+        lvm:
+          enabled: false
+        zfs:
+          enabled: false
+        rawfile:
+          enabled: false
+        hostpath:
+          enabled: true
+      replicated:
+        mayastor:
+          enabled: true
+    localpv-provisioner:
+      localpv:
+        basePath=/var/mnt/openebs/localpv-provisioner/
+    mayastor:
+      etcd:
+        localpvScConfig:
+          basePath: /var/mnt/openebs/etcd/
+      io_engine:
+        target:
+          nvmf:
+            iface: "bond.int.20"
+    loki:
+      localpvScConfig:
+        loki:
+          basePath: /var/mnt/openebs/loki/
+        minio:
+          basePath: /var/mnt/openebs/minio/

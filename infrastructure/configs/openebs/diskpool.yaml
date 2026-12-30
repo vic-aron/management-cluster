@@ -1,0 +1,29 @@
+apiVersion: openebs.io/v1beta3
+kind: DiskPool
+metadata:
+  name: pool-10-10-10-1
+  namespace: openebs
+spec:
+  node: 10.10.10.2
+  disks:
+    - aio:///dev/disk/by-id/nvme-eui.00000000000000004868340000000000
+---
+apiVersion: openebs.io/v1beta3
+kind: DiskPool
+metadata:
+  name: pool-10-10-10-2
+  namespace: openebs
+spec:
+  node: 10.10.10.2
+  disks:
+    - aio:///dev/disk/by-id/nvme-eui.000000000000000100a075234344d313
+---
+apiVersion: openebs.io/v1beta3
+kind: DiskPool
+metadata:
+  name: pool-10-10-10-3
+  namespace: openebs
+spec:
+  node: 10.10.10.3
+  disks:
+    - aio:///dev/disk/by-id/nvme-eui.000000000000000100a0752343452905

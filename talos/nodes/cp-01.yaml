@@ -136,7 +136,7 @@ encryption:
 ---
 apiVersion: v1alpha1
 kind: UserVolumeConfig
-name: cdi-scratch
+name: openebs
 volumeType: directory
 ---
 apiVersion: v1alpha1
@@ -159,6 +159,7 @@ nodeIP:
 labels:
   kube-ovn/role: master
   node-role.kubernetes.io/control-plane: ""
+  openebs.io/engine: "mayastor"
 ---
 apiVersion: v1alpha1
 kind: KubeletConfig
@@ -169,3 +170,15 @@ apiVersion: v1alpha1
 kind: EtcdMemberConfig
 advertisedSubnets:
   - 10.10.10.0/24
+---
+apiVersion: v1alpha1
+kind: CPUScalingConfig
+name: all-cores
+selector:
+  match: "true"
+governor: powersave
+---
+apiVersion: v1alpha1
+kind: SysctlConfig
+params:
+  vm.nr_hugepages: "1024"

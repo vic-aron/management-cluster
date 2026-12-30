@@ -13,3 +13,4 @@ resources:
   - csi-driver-nfs
   - amd-gpu-operator
   - envoy-gateway
+  - openebs
