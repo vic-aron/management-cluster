@@ -1,7 +1,7 @@
 apiVersion: cdi.kubevirt.io/v1beta1
 kind: StorageProfile
 metadata:
-  name: openebs-localpv-zfs-block-delete
+  name: mayastor-2
 spec:
   claimPropertySets:
     - accessModes:
@@ -13,11 +13,11 @@ spec:
 apiVersion: cdi.kubevirt.io/v1beta1
 kind: StorageProfile
 metadata:
-  name: openebs-localpv-zfs-128k-delete
+  name: mayastor-3
 spec:
   claimPropertySets:
     - accessModes:
         - ReadWriteOnce
-      volumeMode: Filesystem
+      volumeMode: Block
   snapshotClass: openebs-localpv-zfs-snapclass
   cloneStrategy: snapshot

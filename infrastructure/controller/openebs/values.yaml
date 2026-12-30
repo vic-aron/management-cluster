@@ -31,6 +31,9 @@ data:
         target:
           nvmf:
             iface: "bond.int.20"
+        interruptMode:
+          enabled: true
+          nvmeIoQueuePollPeriod: "1000us"
     loki:
       localpvScConfig:
         loki:
