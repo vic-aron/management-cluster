@@ -70,6 +70,14 @@ addresses:
   - address: 10.10.30.2/24
 ---
 apiVersion: v1alpha1
+kind: VLANConfig
+name: bond.int.40
+vlanID: 40
+parent: bond.int
+addresses:
+  - address: 10.10.40.2/24
+---
+apiVersion: v1alpha1
 kind: ResolverConfig
 nameservers:
   - address: 10.10.10.254
