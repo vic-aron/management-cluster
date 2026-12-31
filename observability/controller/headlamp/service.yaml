@@ -9,8 +9,9 @@ spec:
   type: LoadBalancer
   selector:
     app.kubernetes.io/name: headlamp
+    app.kubernetes.io/instance: headlamp
   ports:
     - name: http
       port: 80
-      targetPort: 80
+      targetPort: 4466
       protocol: TCP
