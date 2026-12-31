@@ -1,13 +1,25 @@
 apiVersion: cdi.kubevirt.io/v1beta1
 kind: StorageProfile
 metadata:
+  name: mayastor-1
+spec:
+  claimPropertySets:
+    - accessModes:
+        - ReadWriteOnce
+      volumeMode: Block
+  snapshotClass: openebs-snapshot
+  cloneStrategy: snapshot
+---
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: StorageProfile
+metadata:
   name: mayastor-2
 spec:
   claimPropertySets:
     - accessModes:
         - ReadWriteOnce
       volumeMode: Block
-  snapshotClass: openebs-localpv-zfs-snapclass
+  snapshotClass: openebs-snapshot
   cloneStrategy: snapshot
 ---
 apiVersion: cdi.kubevirt.io/v1beta1
@@ -19,5 +31,5 @@ spec:
     - accessModes:
         - ReadWriteOnce
       volumeMode: Block
-  snapshotClass: openebs-localpv-zfs-snapclass
+  snapshotClass: openebs-snapshot
   cloneStrategy: snapshot

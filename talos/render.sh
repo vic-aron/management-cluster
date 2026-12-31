@@ -6,7 +6,7 @@ KUBERNETES_VERSION="v1.38.0"
 CLUSTER_NAME="management-cluster"
 CLUSTER_ENDPOINT="https://10.10.10.10:6443"
 ADDITIONAL_SANS="kube.home.arpa"
-NODE_IP="10.10.10.1"
+NODE_IP=("10.10.10.1" "10.10.10.2" "10.10.10.3")
 
 SCHEMATIC_ID=$(
   curl -fsSL \
@@ -68,5 +68,5 @@ install -m 600 \
   "$HOME/.talos/config"
 
 talosctl config context "$CLUSTER_NAME"
-talosctl config endpoint "$NODE_IP"
-talosctl config node "$NODE_IP"
+talosctl config endpoint "${NODE_IP[@]}"
+talosctl config node "${NODE_IP[@]}"

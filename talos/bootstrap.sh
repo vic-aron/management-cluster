@@ -13,17 +13,17 @@ for file in "$FLUX_SSH_KEY" "$SOPS_AGE_KEY"; do
 done
 
 # CNI
-#helm upgrade --install kube-ovn \
-#  oci://ghcr.io/kubeovn/charts/kube-ovn-v2 \
-#  --version v1.17.5 \
-#  --namespace kube-system \
-#  --create-namespace \
-#  --set ovsOvn.disableModulesManagement=true \
-#  --set ovsOvn.ovsDirectory="/var/lib/openvswitch" \
-#  --set ovsOvn.ovnDirectory="/var/lib/ovn" \
-#  --set ovsOvn.ovsIpsecKeysDirectory="/var/lib/ovs_ipsec_keys" \
-#  --set cni.mountToolingDirectory=false \
-#  --wait
+helm install kube-ovn \
+  oci://ghcr.io/kubeovn/charts/kube-ovn-v2 \
+  --version v1.17.5 \
+  --namespace kube-system \
+  --create-namespace \
+  --set ovsOvn.disableModulesManagement=true \
+  --set ovsOvn.ovsDirectory="/var/lib/openvswitch" \
+  --set ovsOvn.ovnDirectory="/var/lib/ovn" \
+  --set ovsOvn.ovsIpsecKeysDirectory="/var/lib/ovs_ipsec_keys" \
+  --set cni.mountToolingDirectory=false \
+  --wait
 
 # flux namespace
 kubectl create namespace flux-system \
