@@ -33,5 +33,6 @@ metadata:
   name: bfdprofile
   namespace: metallb-system
 spec:
-  receiveInterval: 380
-  transmitInterval: 270
+  receiveInterval: 200
+  transmitInterval: 200
+  detectMultiplier: 5
