@@ -9,9 +9,10 @@ resources:
   - reloader
   - cloudflare-ddns
   - external-dns
-  - csi-driver-smb
+  #- csi-driver-smb
   - csi-driver-nfs
-  - amd-gpu-operator
+  #- amd-gpu-operator
+  - amd-gpu
   - envoy-gateway
   - openebs
   - cnpg
