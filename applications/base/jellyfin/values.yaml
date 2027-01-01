@@ -29,6 +29,6 @@ data:
         storageClass: 'mayastor-2'
     deploymentStrategy:
       type: Recreate
-    resources:
-      limits:
-        amd.com/gpu: 1
+    #resources:
+      #limits:
+        #amd.com/gpu: 1
