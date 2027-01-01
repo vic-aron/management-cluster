@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jellyfin-values
+  namespace: jellyfin
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
+data:
+  values.yaml: |
+    persistence:
+      config:
+        enabled: true
+        type: pvc
+        accessMode: ReadWriteOnce
+        size: 5Gi
+        storageClass: 'mayastor-2'
+        readOnly: true
+      media:
+        enabled: true
+        type: nfs
+        nfsServer: "10.10.20.4"
+        nfsPath: "/mnt/extank/media/movies"
+        readOnly: true
+      cache:
+        enabled: true
+        type: pvc
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        storageClass: 'mayastor-2'
+    deploymentStrategy:
+      type: Recreate
+    resources:
+      limits:
+        amd.com/gpu: 1
