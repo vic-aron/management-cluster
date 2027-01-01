@@ -16,6 +16,7 @@ spec:
   myASN: 64520
   peerASN: 64512
   peerAddress: 10.10.30.254
+  bfdProfile: bfdprofile
 ---
 apiVersion: metallb.io/v1beta1
 kind: BGPAdvertisement
@@ -25,3 +26,12 @@ metadata:
 spec:
   ipAddressPools:
     - bgp-pool
+---
+apiVersion: metallb.io/v1beta1
+kind: BFDProfile
+metadata:
+  name: bfdprofile
+  namespace: metallb-system
+spec:
+  receiveInterval: 380
+  transmitInterval: 270
